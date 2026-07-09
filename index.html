@@ -1,79 +1,32 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <title>RavenousJabberwock's Projects</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="color-scheme" content="dark light" />
-  data:image/svg+xml,
-    %3Csvg xmlns=
-
-  <style>
-    :root{
-      --bg: #0a0f14; --panel: #121a21; --border: #2b3a49;
-      --text: #e8f1f5; --muted: #a7b6c2; --accent: #0a84ff;
-      --green: #2ecc71; --orange: #f6b93b; --red: #e55039;
-      --shadow: 0 6px 14px rgba(0,0,0,.25);
-    }
-    @media (prefers-color-scheme: light){
-      :root{ --bg:#f6f8fa; --panel:#fff; --border:#d0d7de; --text:#0a0f14; --muted:#4b5563; --accent:#0a84ff; }
-    }
-    *{ box-sizing:border-box }
-    html, body{ height:100% }
-    body{ margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, sans-serif; background:var(--bg); color:var(--text) }
-
-    header{ padding:1rem; background:var(--panel); border-bottom:1px solid var(--border); position:sticky; top:0; z-index:999 }
-    header .brand{ display:flex; align-items:center; gap:.75rem; flex-wrap:wrap }
-    header h1{ margin:.25rem 0; font-size:1.3rem }
-    header p{ margin:.25rem 0; color:var(--muted); font-size:.95rem }
-
-    .controls{ display:flex; gap:.75rem; flex-wrap:wrap; margin-top:.75rem }
-    .controls input[type="search"]{
-      flex:1; min-width:180px; padding:.6rem .7rem; border-radius:.6rem; border:1px solid var(--border); background:transparent; color:var(--text)
-    }
-    .chip{ padding:.5rem .7rem; border:1px solid var(--border); border-radius:999px; cursor:pointer; background:transparent; color:var(--text) }
-    .chip[aria-pressed="true"]{ background:var(--accent); border-color:var(--accent); color:#001 }
+<!doctype html><    .chip[aria-pressed="true"]{ background:var(--accent); border-color:var(--accent); color:#001 }
+    .chip:focus{ outline:3px solid #ffd32a; outline-offset:2px }
 
     main{ padding:1rem }
-    .grid{ display:grid; gap:1rem; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); align-items:stretch }
-    .card{
-      display:flex; flex-direction:column; gap:.6rem;
-      background:var(--panel); border:1px solid var(--border); border-radius:.9rem; padding:1rem; box-shadow:var(--shadow)
-    }
+    .grid{ display:grid; gap:1rem; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)) }
+    .card{ display:flex; flex-direction:column; gap:.6rem; background:var(--panel); border:1px solid var(--border); border-radius:.9rem; padding:1rem; box-shadow:var(--shadow) }
     .card h3{ margin:.2rem 0; font-size:1.1rem }
     .note{ color:var(--muted); font-size:.95rem }
+
     .badge{ display:inline-flex; align-items:center; gap:.4rem; padding:.25rem .5rem; border-radius:.6rem; border:1px solid var(--border); font-size:.85rem }
     .badge.green{ color:var(--green); border-color:var(--green) }
     .badge.orange{ color:var(--orange); border-color:var(--orange) }
     .badge.red{ color:var(--red); border-color:var(--red) }
 
     .buttons{ display:flex; gap:.5rem; flex-wrap:wrap }
-    .btn{
-      flex:1; min-width:120px; text-align:center; text-decoration:none;
-      padding:.6rem .8rem; border-radius:.6rem; border:1px solid var(--border);
-      color:var(--text); background:transparent; cursor:pointer
-    }
+    .btn{ flex:1; min-width:120px; text-align:center; text-decoration:none; padding:.6rem .8rem; border-radius:.6rem; border:1px solid var(--border); color:var(--text); background:transparent }
     .btn.primary{ background:var(--accent); border-color:var(--accent); color:#001 }
     .btn:focus{ outline:3px solid #ffd32a; outline-offset:2px }
 
     footer{ margin-top:2rem; padding:1rem; text-align:center; color:var(--muted) }
-
-    /* accessibility tweaks */
-    a.skip-link{
-      position:absolute; left:-999px; top:-999px; background:#ffd32a; color:#000; padding:.5rem; z-index:10000
-    }
-    a.skip-link:focus{ left:.5rem; top:.5rem }
   </style>
 </head>
 <body>
-  <a class="skip-link" href="#content">Skip to content</a>
+  <!-- Proper skip link -->
+  <a href="#content" class="skip-link">Skip to content</a>
 
-<div class="brand">
-      <h1>Ravenous Jabberwock — Projects</h1>
-      <p>Buttons to my works; filter by category or search. New projects are trivial to add.</p>
-    </div>
+<h1>Ravenous Jabberwock — Projects</h1>
+    <p>Buttons to my works; filter by category or search. Add a new entry in the array below—no build step needed.</p>
 
-    <!-- Controls -->
     <div class="controls" role="region" aria-label="Filters and search">
       <input id="search" type="search" placeholder="Search by name or note…" aria-label="Search projects" />
       <button class="chip" id="chip-all" aria-pressed="true" aria-label="Show all">All</button>
@@ -88,110 +41,232 @@
     <div id="grid" class="grid" aria-live="polite"></div>
   </main>
 
-  <footer role="contentinfo">
-    © <span id="year"></span> Ravenous Jabberwock &middot; GitHub Pages
-  </footer>
+  <footer role="contentinfo">© <span id="year"></span> Ravenous Jabberwock · GitHub Pages</footer>
 
   <script>
-  /* ===========================
-   *  DATA: Add new projects here
-   * ===========================
-   * category: 'big' | 'tools' | 'progress' | 'work'
-   * source: URL (string)
-   * lives: array of { label, url } — supports multiple demo links
-   * note: short description
-   *
-   * Tip: Relative paths (e.g., "livewallpapers/foo.html") are resolved to
-   *      https://ravenousjabberwock.github.io/<that-path>
-   */
-  const projects = [
-    // ===== Bigger Projects =====
-    {
-      title: "ASCII Frontier",
-      category: "big",
-      source: "https://github.com/RavenousJabberwock/ascii-frontier",
-      lives: [{ label: "Live", url: "https://ascii-frontier.lovable.app/" }],
-      note: "ASCII‑art space simulator."
-    },
-    {
-      title: "Glyphspire",
-      category: "big",
-      source: "https://github.com/RavenousJabberwock/glyphspire",
-      lives: [{ label: "Live", url: "https://glyphspire.lovable.app/" }],
-      note: "Yet Another ASCII Roguelike."
-    },
-    {
-      title: "Groove Architect",
-      category: "big",
-      source: "https://github.com/RavenousJabberwock/groove-architect-space",
-      lives: [{ label: "Live", url: "https://groove-architect-space.lovable.app/" }],
-      note: "HTML5 sequencer/synthesizer/music & sound production tool."
-    },
-    {
-      title: "LoveBasic",
-      category: "big",
-      source: "https://github.com/RavenousJabberwock/quick-ide",
-      lives: [], // coming soon
-      note: "Basic interpreter / cross‑compiler targeting multiple languages."
-    },
-    {
-      title: "NeoGraph",
-      category: "big",
-      source: "https://github.com/RavenousJabberwock/neograph",
-      lives: [{ label: "Live", url: "https://neograph.lovable.app/" }],
-      note: "Goofy all‑in‑one calculator app."
-    },
+    /* ===========================
+     *  DATA: Add new projects here
+     * ===========================
+     * category: 'big' | 'tools' | 'progress' | 'work'
+     * source: URL
+     * lives: array of { label, url } (supports multiple demo links; relative paths OK)
+     * note: short description
+     */
+    const projects = [
+      // ===== Bigger Projects =====
+      { title:"ASCII Frontier", category:"big",
+        source:"https://github.com/RavenousJabberwock/ascii-frontier",
+        lives:[{label:"Live", url:"https://ascii-frontier.lovable.app/"}],
+        note:"ASCII‑art space simulator." },
+      { title:"Glyphspire", category:"big",
+        source:"https://github.com/RavenousJabberwock/glyphspire",
+        lives:[{label:"Live", url:"https://glyphspire.lovable.app/"}],
+        note:"Yet Another ASCII Roguelike." },
+      { title:"Groove Architect", category:"big",
+        source:"https://github.com/RavenousJabberwock/groove-architect-space",
+        lives:[{label:"Live", url:"https://groove-architect-space.lovable.app/"}],
+        note:"HTML5 sequencer/synth/sound‑production tool." },
+      { title:"LoveBasic", category:"big",
+        source:"https://github.com/RavenousJabberwock/quick-ide",
+        lives:[], note:"Basic interpreter / cross‑compiler (multi‑lang)." },
+      { title:"NeoGraph", category:"big",
+        source:"https://github.com/RavenousJabberwock/neograph",
+        lives:[{label:"Live", url:"https://neograph.lovable.app/"}],
+        note:"Goofy all‑in‑one calculator app." },
 
-    // ===== Tools & Experiments =====
-    {
-      title: "Assorted nonsense",
-      category: "tools",
-      source: "https://github.com/RavenousJabberwock/assorted",
-      lives: [
-        { label: "Live (Match‑3)", url: "https://ravenousjabberwock.github.io/assorted/match-3.html" },
-        { label: "Live (Archive Incremental)", url: "http://ravenousjabberwock.github.io/assorted/archive-incremental/index.html" }
-      ],
-      note: "Dumping ground of assorted things. (Yes, Match‑3 is duplicated in pocket apps.)"
-    },
-    {
-      title: "Love Desktop (web shell thing)",
-      category: "tools",
-      source: "https://github.com/RavenousJabberwock/love-desktop",
-      lives: [], // coming soon
-      note: "Seeing what Lovable can do when generating a desktop‑like environment."
-    },
-    {
-      title: "Neon Racing",
-      category: "tools",
-      source: "https://github.com/RavenousJabberwock/Neon_Racing",
-      lives: [{ label: "Live", url: "https://ravenousjabberwock.github.io/Neon_Racing/" }],
-      note: "Pole Position clone with infinite vaporwave background."
-    },
-    {
-      title: "Pongtagon Royale",
-      category: "tools",
-      source: "https://github.com/RavenousJabberwock/pongtagon-royale",
-      lives: [{ label: "Live", url: "https://pongtagon-royale.lovable.app/" }],
-      note: "Four‑player Pong meets Arkanoid. (Eventually online multiplayer.)"
-    },
-    {
-      title: "Pocket Apps (more nonsense)",
-      category: "tools",
-      source: "https://github.com/RavenousJabberwock/pocket-apps",
-      lives: [{ label: "Live", url: "https://pocket-apps.lovable.app/" }],
-      note: "A page full of tiny tools."
-    },
-    {
-      title: "Aurora Dream Machine",
-      category: "tools",
-      source: "https://github.com/RavenousJabberwock/aurora-dream-machine",
-      lives: [], // coming soon
-      note: "Pretend Atari ST meets Amiga retro‑emulator."
-    },
-    {
-      title: "Pulse Weave",
-      category: "tools",
-      source: "https://github.com/RavenousJabberwock/pulseweave",
-      lives: [{ label: "Live", url: "https://ravenousjabberwock.github.io/pulseweave/" }],
-      note: "Asked AI to create a game from scratch. It’s quite hard!"
-    },
+      // ===== Tools & Experiments =====
+      { title:"Assorted nonsense", category:"tools",
+        source:"https://github.com/RavenousJabberwock/assorted",
+        lives:[
+          {label:"Live (Match‑3)", url:"https://ravenousjabberwock.github.io/assorted/match-3.html"},
+          {label:"Live (Archive Incremental)", url:"https://ravenousjabberwock.github.io/assorted/archive-incremental/index.html"}
+        ],
+        note:"A dumping ground for assorted other things." },
+      { title:"Love Desktop (web shell)", category:"tools",
+        source:"https://github.com/RavenousJabberwock/love-desktop",
+        lives:[], note:"Seeing what Lovable can do with a desktop‑like environment." },
+      { title:"Neon Racing", category:"tools",
+        source:"https://github.com/RavenousJabberwock/Neon_Racing",
+        lives:[{label:"Live", url:"https://ravenousjabberwock.github.io/Neon_Racing/"}],
+        note:"Pole Position clone on an infinite vaporwave background." },
+      { title:"Pongtagon Royale", category:"tools",
+        source:"https://github.com/RavenousJabberwock/pongtagon-royale",
+        lives:[{label:"Live", url:"https://pongtagon-royale.lovable.app/"}],
+        note:"Four‑player Pong meets Arkanoid. Eventually online multiplayer." },
+      { title:"Pocket Apps", category:"tools",
+        source:"https://github.com/RavenousJabberwock/pocket-apps",
+        lives:[{label:"Live", url:"https://pocket-apps.lovable.app/"}],
+        note:"A page full of tiny tools." },
+      { title:"Aurora Dream Machine", category:"tools",
+        source:"https://github.com/RavenousJabberwock/aurora-dream-machine",
+        lives:[], note:"Pretend Atari ST meets Amiga retro‑emulator." },
+      { title:"Pulse Weave", category:"tools",
+        source:"https://github.com/RavenousJabberwock/pulseweave",
+        lives:[{label:"Live", url:"https://ravenousjabberwock.github.io/pulseweave/"}],
+        note:"Asked AI to create a game from scratch. It’s quite hard!" },
+      { title:"ASCII Aquarium", category:"tools",
+        source:"https://github.com/RavenousJabberwock/ascii-aquarium",
+        lives:[], note:"DOS‑style ASCII efficiency homage." },
+      { title:"ASCII Live Wallpapers", category:"tools",
+        source:"https://github.com/RavenousJabberwock/livewallpapers",
+        lives:[
+          {label:"Neon Vector Asteroids", url:"livewallpapers/Neon_Vector_Asteroids.html"},
+          {label:"Neon Vector Asteroids Co‑Op", url:"livewallpapers/Neon_Vector_Asteroids Co‑Op.html"},
+          {label:"Aliens 2", url:"livewallpapers/aliens 2.html"},
+          {label:"Cyberbreak‑5", url:"livewallpapers/cyberbreak-5.html"},
+          {label:"Dungeon Crawler", url:"livewallpapers/dungeon crawler.html"},
+          {label:"Tetris Neon AI", url:"livewallpapers/tetris_neon_ai.html"}
+        ],
+        note:"Vector‑style neon minigames (Asteroids, Breakout, Invaders, Tetris, roguelike)." },
+
+      // ===== In Progress =====
+      { title:"Fernvale Friends", category:"progress",
+        source:"https://github.com/RavenousJabberwock/fernvale-friends",
+        lives:[{label:"Live", url:"https://fernvale.lovable.app/"}],
+        note:"Cozy mashup (Pokemon + Sims + AC + Stardew). Currently broken." },
+
+      // ===== Work Projects =====
+      { title:"Hearing Splitter", category:"work",
+        source:"https://github.com/RavenousJabberwock/HearingSplitter",
+        lives:[],
+        note:"Split large audio into smaller playable files for email/court uploads." }
+    ];
+
+    /* ========= Helpers ========= */
+    const BASE = "https://ravenousjabberwock.github.io/";
+    const grid = document.getElementById('grid');
+    const yearEl = document.getElementById('year');
+    yearEl.textContent = new Date().getFullYear();
+
+    function resolveUrl(u){
+      // If relative, anchor to GitHub Pages base
+      if (!/^https?:\/\//i.test(u)) return BASE + u.replace(/^\//,'');
+      return u;
+    }
+    function safeUrl(u){ try { return encodeURI(u); } catch { return u; } }
+    function categoryLabel(cat){
+      return ({big:"Bigger Projects",tools:"Tools & Experiments",progress:"In Progress",work:"Work Projects"})[cat] || "Misc";
+    }
+
+    function renderCard(p){
+      const card = document.createElement('article');
+      card.className = 'card';
+      card.setAttribute('aria-label', p.title);
+
+      const h3 = document.createElement('h3'); h3.textContent = p.title; card.appendChild(h3);
+      const badge = document.createElement('span'); badge.className='badge'; badge.textContent = categoryLabel(p.category); card.appendChild(badge);
+
+      const note = document.createElement('p'); note.className='note'; note.textContent = p.note || ''; card.appendChild(note);
+
+      const btns = document.createElement('div'); btns.className='buttons';
+
+      // Source is always a direct anchor (works without JS)
+      if (p.source){
+        const src = document.createElement('a');
+        src.className='btn'; src.href = safeUrl(p.source); src.target='_blank'; src.rel='noopener';
+        src.textContent='Source'; btns.appendChild(src);
+      }
+
+      // Live links: if none, show a “coming soon” badge
+      if (Array.isArray(p.lives) && p.lives.length){
+        p.lives.forEach(l=>{
+          const live = document.createElement('a');
+          live.className='btn primary';
+          live.href = safeUrl(resolveUrl(l.url));
+          live.target='_blank'; live.rel='noopener';
+          live.textContent = l.label || 'Live';
+          btns.appendChild(live);
+        });
+      } else {
+        const soon = document.createElement('span'); soon.className='badge orange'; soon.textContent='Live: coming soon'; btns.appendChild(soon);
+      }
+
+      card.appendChild(btns);
+      return card;
+    }
+
+    function render(list){
+      grid.innerHTML = '';
+      list.forEach(p => grid.appendChild(renderCard(p)));
+    }
+
+    // Sort initial list
+    const initial = [...projects].sort((a,b)=>{
+      const order = { big:0, tools:1, progress:2, work:3 };
+      const ca = order[a.category] ?? 99, cb = order[b.category] ?? 99;
+      return ca === cb ? a.title.localeCompare(b.title) : ca - cb;
+    });
+    render(initial);
+
+    /* ========= Filters & Search ========= */
+    const chips = {
+      all: document.getElementById('chip-all'),
+      big: document.getElementById('chip-big'),
+      tools: document.getElementById('chip-tools'),
+      progress: document.getElementById('chip-progress'),
+      work: document.getElementById('chip-work')
+    };
+    let activeCat = 'all';
+    let term = '';
+
+    function applyFilters(){
+      const t = term.trim().toLowerCase();
+      const filtered = initial.filter(p=>{
+        const catOK = activeCat==='all' || p.category===activeCat;
+        const text = (p.title + ' ' + (p.note||'')).toLowerCase();
+        const searchOK = !t || text.includes(t);
+        return catOK && searchOK;
+      });
+      render(filtered);
+    }
+    function setChip(which){
+      Object.entries(chips).forEach(([k,btn])=>btn.setAttribute('aria-pressed', (k===which).toString()));
+      activeCat = which; applyFilters();
+    }
+
+    document.getElementById('search').addEventListener('input', e=>{ term = e.target.value; applyFilters(); });
+    chips.all.addEventListener('click', ()=>setChip('all'));
+    chips.big.addEventListener('click', ()=>setChip('big'));
+    chips.tools.addEventListener('click', ()=>setChip('tools'));
+    chips.progress.addEventListener('click', ()=>setChip('progress'));
+    chips.work.addEventListener('click', ()=>setChip('work'));
+
+    // Keyboard support (Enter/Space)
+    Object.values(chips).forEach(btn=>{
+      btn.addEventListener('keydown', e=>{
+        if (e.key==='Enter' || e.key===' ') { e.preventDefault(); btn.click(); }
+      });
+    });
+  </script>
+</body>
+</html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Ravenous Jabberwock — Projects</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark light" />
+  
+  data:image/svg+xml,%3Csvg xmlns=
+  <style>
+    :root{
+      --bg:#0a0f14; --panel:#121a21; --border:#2b3a49; --text:#e8f1f5; --muted:#a7b6c2;
+      --accent:#0a84ff; --green:#2ecc71; --orange:#f6b93b; --red:#e55039; --shadow:0 6px 14px rgba(0,0,0,.25)
+    }
+    @media (prefers-color-scheme: light){
+      :root{ --bg:#f6f8fa; --panel:#fff; --border:#d0d7de; --text:#0a0f14; --muted:#4b5563; --accent:#0a84ff }
+    }
+    *{ box-sizing:border-box }
+    html,body{ height:100% }
+    body{ margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif; background:var(--bg); color:var(--text) }
+
+    a.skip-link{ position:absolute; left:-999px; top:-999px; background:#ffd32a; color:#000; padding:.5rem; z-index:10000 }
+    a.skip-link:focus{ left:.5rem; top:.5rem }
+
+    header{ padding:1rem; background:var(--panel); border-bottom:1px solid var(--border); position:sticky; top:0; z-index:999 }
+    header h1{ margin:.25rem 0; font-size:1.3rem }
+    header p{ margin:.25rem 0; color:var(--muted); font-size:.95rem }
+
+    .controls{ display:flex; gap:.75rem; flex-wrap:wrap; margin-top:.75rem }
+    .controls input[type="search"]{ flex:1; min-width:180px; padding:.6rem .7rem; border-radius:.6rem; border:1px solid var(--border); background:transparent; color:var(--text) }
+    .chip{ padding:.5rem .7rem; border:1px solid var(--border); border-radius:999px; cursor:pointer; background:transparent; color:var(--text) }
