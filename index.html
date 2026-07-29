@@ -1,4 +1,7 @@
-<!doctype html><    .chip[aria-pressed="true"]{ background:var(--accent); border-color:var(--accent); color:#001 }
+<head>
+<!doctype html>
+
+<style "{   .chip[aria-pressed="true"]{ background:var(--accent); border-color:var(--accent); color:#001 }
     .chip:focus{ outline:3px solid #ffd32a; outline-offset:2px }
 
     main{ padding:1rem }
@@ -17,7 +20,7 @@
     .btn.primary{ background:var(--accent); border-color:var(--accent); color:#001 }
     .btn:focus{ outline:3px solid #ffd32a; outline-offset:2px }
 
-    footer{ margin-top:2rem; padding:1rem; text-align:center; color:var(--muted) }
+    footer{ margin-top:2rem; padding:1rem; text-align:center; color:var(--muted) }"
   </style>
 </head>
 <body>
@@ -68,7 +71,7 @@
         note:"HTML5 sequencer/synth/sound‑production tool." },
       { title:"LoveBasic", category:"big",
         source:"https://github.com/RavenousJabberwock/quick-ide",
-        lives:[], note:"Basic interpreter / cross‑compiler (multi‑lang)." },
+        lives:[], note:"Basic interpreter/cross-compiler (multi‑lang)." },
       { title:"NeoGraph", category:"big",
         source:"https://github.com/RavenousJabberwock/neograph",
         lives:[{label:"Live", url:"https://neograph.lovable.app/"}],
@@ -145,7 +148,7 @@
     }
     function safeUrl(u){ try { return encodeURI(u); } catch { return u; } }
     function categoryLabel(cat){
-      return ({big:"Bigger Projects",tools:"Tools & Experiments",progress:"In Progress",work:"Work Projects"})[cat] || "Misc";
+      return ({big:"Bigger Projects", tools:"Tools & Experiments", progress:"In Progress", work:"Work Projects"})[cat] || "Misc";
     }
 
     function renderCard(p){
@@ -249,7 +252,7 @@
   
   data:image/svg+xml,%3Csvg xmlns=
   <style>
-    :root{
+    : root{
       --bg:#0a0f14; --panel:#121a21; --border:#2b3a49; --text:#e8f1f5; --muted:#a7b6c2;
       --accent:#0a84ff; --green:#2ecc71; --orange:#f6b93b; --red:#e55039; --shadow:0 6px 14px rgba(0,0,0,.25)
     }
@@ -258,7 +261,7 @@
     }
     *{ box-sizing:border-box }
     html,body{ height:100% }
-    body{ margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif; background:var(--bg); color:var(--text) }
+    body{ margin:0; font-family:system-ui,-apple-system, Segoe UI, Roboto,Helvetica Neue,Arial, sans-serif; background:var(--bg); color:var(--text) }
 
     a.skip-link{ position:absolute; left:-999px; top:-999px; background:#ffd32a; color:#000; padding:.5rem; z-index:10000 }
     a.skip-link:focus{ left:.5rem; top:.5rem }
